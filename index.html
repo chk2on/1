@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+
+    <title>Loja IPHONESEGURO - Parcelamento no Boleto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://loja-iphones-seguro.vercel.app/logo.png" />
+
+<style>
+    /* ================================================
+    NOVAS VARIÁVEIS DE COR E TIPOGRAFIA
+    ================================================
+    */
+    :root {
+        --cor-fundo-principal: #F4F7F9; /* Cinza muito claro, quase branco */
+        --cor-fundo-secundario: #FFFFFF; /* Branco puro para cartões */
+        --cor-texto-principal: #0D0D0D; /* Preto quase absoluto */
+        --cor-texto-secundario: #555555; /* Cinza escuro para detalhes */
+        --cor-cta-principal: #00FFFF; /* Ciano Elétrico (Destaque) */
+        --cor-cta-secundario: #FF3B30; /* Vermelho/Coral para alertas (Atenção) */
+        --cor-sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.08); /* Sombra mais clean */
+        /* NOVAS CORES PREMIUM */
+        --cor-header-fundo: #0D0D0D; /* Preto para o cabeçalho */
+        --cor-ouro: #FFD700; /* Dourado Clássico */
+    }
+
+    /* Reset Básico e Fontes */
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--cor-fundo-principal);
+        margin: 0;
+        padding: 0;
+        color: var(--cor-texto-principal);
+        line-height: 1.6;
+        box-sizing: border-box; /* Adicionado para melhor controle de layout */
+    }
+
+    *, ::after, ::before {
+        box-sizing: inherit;
+    }
+
+    /* ================================================
+    HEADER / NAVBAR
+    ================================================
+    */
+    .navbar-header {
+        background-color: var(--cor-header-fundo); /* Fundo Preto */
+        padding: 15px 0;
+        box-shadow: var(--cor-sombra-suave);
+    }
+
+    .navbar-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logotipo {
+        max-width: 40px;
+        height: auto;
+    }
+
+    .loja-nome {
+        color: var(--cor-ouro); /* Nome da loja em Dourado */
+        font-size: 1.5em;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    /* ================================================
+    BOTÕES CTA PRINCIPAIS
+    ================================================
+    */
+    .botao-produto-grande {
+        background-color: var(--cor-cta-principal);
+        color: var(--cor-texto-principal); /* Texto preto no destaque ciano */
+        padding: 20px 50px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.4em;
+        text-decoration: none;
+        box-shadow: 0 8px 30px rgba(0, 255, 255, 0.4);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        animation: pulse 1.8s infinite;
+        border: none;
+        display: inline-block;
+    }
+
+    .botao-produto-grande:hover {
+        background-color: #00E5E5; /* Ciano um pouco mais escuro no hover */
+        transform: scale(1.03);
+    }
+
+    /* Botão Secundário (Alerta) */
+    .botao-produto-grande2 {
+        background-color: var(--cor-cta-secundario);
+        color: #ffffff;
+        padding: 20px 50px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1em;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(255, 59, 48, 0.4);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        border: none;
+        display: inline-block;
+    }
+
+    .botao-produto-grande2:hover {
+        background-color: #cc3027;
+        transform: scale(1.03);
+    }
+
+    /* Animação Pulsante (ajustada para a nova cor) */
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7);
+        }
+        70% {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 15px rgba(0, 255, 255, 0);
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(0, 255, 255, 0);
+        }
+    }
+
+    /* ================================================
+    AVISO DE ALERTA (BLOQUEIO)
+    ================================================
+    */
+    .alerta-aviso {
+        background: #FFF0E0; /* Fundo mais suave (laranja/pêssego claro) */
+        border-left: 6px solid var(--cor-cta-secundario);
+        padding: 30px;
+        margin: 60px auto;
+        max-width: 800px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .alerta-aviso h2 {
+        margin-top: 0;
+        color: var(--cor-cta-secundario);
+        font-size: 1.6em;
+        font-weight: 700;
+    }
+
+    .alerta-aviso p {
+        font-size: 1.05em;
+        color: var(--cor-texto-secundario);
+    }
+
+    /* ================================================
+    DEPOIMENTOS (TESTIMONIALS)
+    ================================================
+    */
+    .testimonials {
+        background-color: var(--cor-fundo-secundario);
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .testimonials h2 {
+        font-size: 2.2em;
+        margin-bottom: 40px;
+        color: var(--cor-texto-principal);
+        font-weight: 700;
+        border-bottom: 3px solid var(--cor-cta-principal);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .testimonial-card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .testimonial-card {
+        background-color: var(--cor-fundo-principal); /* Fundo sutil para o card */
+        padding: 25px;
+        border-radius: 12px;
+        width: 300px;
+        box-shadow: var(--cor-sombra-suave); /* Sombra suave */
+        transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .redonda {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 4px solid var(--cor-cta-principal); /* Destaque na borda da foto */
+    }
+
+    .testimonial-card p {
+        font-size: 0.9em;
+        color: var(--cor-texto-secundario);
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    /* ================================================
+    PRODUTOS MAIS VENDIDOS (PRODUCTS)
+    ================================================
+    */
+    .mais-vendidos {
+        background-color: var(--cor-fundo-principal);
+        padding: 60px 20px;
+    }
+
+    .mais-vendidos h2 {
+        text-align: center;
+        font-size: 2.2em;
+        margin-bottom: 40px;
+        color: var(--cor-texto-principal);
+    }
+
+    .product-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .product-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .product-item {
+        width: 300px;
+        background: var(--cor-fundo-secundario);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: var(--cor-sombra-suave);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .product-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-item img {
+        width: 100%;
+        max-height: 250px;
+        object-fit: contain; /* Para garantir que o iPhone não seja cortado */
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .product-item h3 {
+        margin: 10px 0 15px;
+        font-size: 1.3em;
+        color: var(--cor-texto-principal);
+    }
+
+    .btn-confira {
+        background-color: #25D366; /* Mantendo o verde original do WhatsApp para consistência */
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 8px;
+        display: inline-block;
+        font-weight: 600;
+        transition: background-color 0.3s;
+    }
+
+    .btn-confira:hover {
+        background-color: #1DA851;
+    }
+
+    /* ================================================
+    FOOTER
+    ================================================
+    */
+    footer {
+        background: var(--cor-header-fundo); /* Fundo preto */
+        color: #EFEFEF;
+        padding: 50px 20px;
+        margin-top: 0;
+        border-top: 4px solid var(--cor-ouro); /* Linha dourada no rodapé */
+        text-align: left;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    footer h4 {
+        color: var(--cor-ouro); /* Títulos do footer em Dourado */
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+
+    footer p {
+        margin: 5px 0;
+        font-size: 0.95em;
+        color: #CCCCCC;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 0.85em;
+        color: #AAAAAA;
+    }
+    
+    /* ================================================
+    BOTÃO FLUTUANTE WHATSAPP
+    ================================================
+    */
+    .whatsapp-button {
+        /* Mantido com o estilo original, pois é funcional e reconhecível */
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 999;
+        background-color: #25D366;
+        padding: 12px;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        transition: transform 0.3s ease;
+    }
+
+    .whatsapp-button:hover {
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    .whatsapp-button img {
+        width: 35px;
+        height: 35px;
+    }
+
+
+    /* ================================================
+    MEDIA QUERIES (Responsividade)
+    ================================================
+    */
+    @media (max-width: 768px) {
+        .botao-produto-grande, .botao-produto-grande2 {
+            padding: 15px 30px;
+            font-size: 1.2em;
+        }
+
+        .alerta-aviso {
+            margin: 40px 15px;
+            padding: 20px;
+        }
+
+        .alerta-aviso h2 {
+            font-size: 1.4em;
+        }
+
+        .alerta-aviso p {
+            font-size: 1em;
+        }
+
+        .testimonials h2, .mais-vendidos h2 {
+            font-size: 1.8em;
+        }
+
+        .footer-container {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .footer-section {
+            min-width: 100%;
+        }
+
+        footer {
+            text-align: center;
+        }
+    }
+</style>   
+
+</head>
+<body>
+
+<header class="navbar-header">
+    <div class="navbar-container">
+        <a class="logo-area" href="#topo">
+            <img src="https://bangalter2k.github.io/FIXO/logo.png" alt="Logo Loja iPhones" class="logotipo">
+            <span class="loja-nome">Iphone Seguro</span>
+        </a>
+    </div>
+</header>
+
+<div style="text-align:center; margin:60px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="botao-produto-grande">🛒 Fale Conosco e Compre Seu iPhone</a>
+</div>
+
+<div class="alerta-aviso">
+    <h2>⚠️ Atenção! Regras de Compra</h2>
+    <p>Todos os nossos produtos são <strong>importados</strong> e acompanham <strong>carregador</strong> e <strong>capinha</strong> de brinde.</p>
+    <p>Oferecemos entrada acessível para facilitar sua compra. Em caso de <strong>2 meses de atraso</strong>, o aparelho será <strong>bloqueado</strong> temporariamente, sendo desbloqueado após regularização dos pagamentos. Fique atento aos prazos! <strong>ENTRE EM CONTATO NO NOSSO WHATSAPP E VERIFIQUE AS CONDIÇÕES!</strong></p>
+</div>
+
+<div style="text-align:center; margin:60px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="botao-produto-grande2">VERIFICAR CONDIÇÕES DE PAGAMENTO (WHATSAPP)</a>
+</div>
+
+<section class="testimonials">
+    <h2>Depoimentos de Clientes</h2>
+    <div class="testimonial-card-container">
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/ana.jpg" alt="Foto Ana Paula">
+            <p>"Comprei meu iPhone 13 e chegou em 6 dias! Parcelamento fácil e atendimento excelente."</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— Ana Paula, SP</strong>
+        </div>
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/João Marcos.jpg" alt="Foto João Marcos">
+            <p>"Achei que fosse golpe, mas é real! Já estou indicando para os amigos."</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— João Marcos, MA</strong>
+        </div>
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/Leticia Souza.jpg" alt="Foto Letícia Souza">
+            <p>"O suporte via WhatsApp tirou todas as minhas dúvidas. Recomendo demais!"</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— Letícia Souza, RJ</strong>
+        </div>
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/lorena.jpg" alt="Foto Lorena Serra">
+            <p>"Comprei meu iPhone 16 Pro e chegou pra mim em sete dias após a aprovação. Muito rápido, estou muito satisfeita."</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— Lorena Serra, SC</strong>
+        </div>
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/Jose de Alencar.jpg" alt="Foto José de Alencar">
+            <p>"Empresa séria, são muito prestativos. Estou muito feliz e vou indicá-los sempre."</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— José de Alencar, PE</strong>
+        </div>
+
+        <div class="testimonial-card">
+            <img class="redonda" src="https://bangalter2k.github.io/FIXO/Nathalia Santos.jpg" alt="Foto Nathália Santos">
+            <p>"Top top! O atendimento foi 100% do começo ao fim, ainda ganhei um brinde. Que isso, estão de parabéns!!"</p>
+            <strong style="display:block; margin-top:10px; color:var(--cor-texto-principal);">— Nathália Santos, RJ</strong>
+        </div>
+    </div>
+</section>
+
+<section class="mais-vendidos">
+    <h2>📱 Produtos Mais Vendidos</h2>
+    <div class="product-grid">
+
+        <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="product-link">
+            <div class="product-item">
+                <img src="https://bangalter2k.github.io/FIXO/iPhone 13 Pro Max.png" alt="iPhone 13 Pro Max">
+                <h3>iPhone 13 Pro Max</h3>
+                <div class="btn-confira">CONFIRA</div>
+            </div>
+        </a>
+
+        <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="product-link">
+            <div class="product-item">
+                <img src="https://bangalter2k.github.io/FIXO/iPhone 14.png" alt="iPhone 14">
+                <h3>iPhone 14</h3>
+                <div class="btn-confira">CONFIRA</div>
+            </div>
+        </a>
+
+        <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="product-link">
+            <div class="product-item">
+                <img src="https://bangalter2k.github.io/FIXO/iPhone 15 Pro Max.png" alt="iPhone 15 Pro Max">
+                <h3>iPhone 15 Pro Max</h3>
+                <div class="btn-confira">CONFIRA</div>
+            </div>
+        </a>
+
+        <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="product-link">
+            <div class="product-item">
+                <img src="https://bangalter2k.github.io/FIXO/iPhone 15.png" alt="iPhone 15">
+                <h3>iPhone 15</h3>
+                <div class="btn-confira">CONFIRA</div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>Quem somos?</h2>
+    <p style="padding-left: 100px; padding-right: 100px;">Sobre Nós
+A LOJA.IPHONESEGURO é uma empresa dedicada a oferecer qualidade, confiança e transparência na venda de iPhones e acessórios Apple. Atuando no mercado com responsabilidade e compromisso, buscamos sempre proporcionar a melhor experiência de compra para nossos clientes, desde o primeiro contato até o pós-venda.
+
+Nosso objetivo é democratizar o acesso à tecnologia de ponta, oferecendo produtos 100% originais, com garantia, procedência e preço justo. Trabalhamos com aparelhos seminovos, novos e recondicionados, todos rigorosamente testados para garantir a sua total funcionalidade e segurança. Somos especializados na venda de iPhones novos, seminovos e recondicionados, todos rigorosamente testados, com garantia, nota fiscal e total transparência. Nosso compromisso é garantir que você tenha em mãos um produto original, com excelente desempenho e custo-benefício, sem abrir mão da confiança e da credibilidade.
+
+Valorizamos a confiança dos nossos clientes e, por isso, mantemos um atendimento humanizado, ágil e transparente. Nossa equipe está sempre pronta para tirar dúvidas, oferecer suporte e garantir que você faça a melhor escolha. Por isso, oferecemos suporte completo antes, durante e depois da sua compra. Seja para tirar dúvidas, buscar informações técnicas ou acompanhar seu pedido, nossa equipe está sempre pronta para ajudar com rapidez e atenção.
+
+Além disso, prezamos pela transparência em todas as etapas da venda. Trabalhamos com total responsabilidade fiscal, garantindo que cada aparelho vendido esteja de acordo com todas as normas legais e comerciais vigentes no Brasil. Se você está em busca de um iPhone , com qualidade e atendimento diferenciado, a LOJA.IPHONESEGURO é o lugar certo. Acreditamos que tecnologia deve ser acessível, confiável e entregar valor real ao consumidor. Por isso, nos dedicamos todos os dias para superar expectativas e construir uma relação de confiança com cada cliente que passa por aqui.
+
+Além disso, prezamos pela transparência em todas as etapas da venda. Trabalhamos com total responsabilidade fiscal, garantindo que cada aparelho vendido esteja de acordo com todas as normas legais e comerciais vigentes no Brasil. Se você está em busca de um iPhone , com qualidade e atendimento diferenciado, a LOJA.IPHONESEGURO é o lugar certo. Acreditamos que tecnologia deve ser acessível, confiável e entregar valor real ao consumidor. Por isso, nos dedicamos todos os dias para superar expectativas e construir uma relação de confiança com cada cliente que passa por aqui.
+
+Obrigado por confiar na LOJA.IPHONESEGURO. Estamos aqui para te ajudar a fazer a melhor escolha com segurança e tranquilidade.</p>
+    <p></p>
+    <p></p>
+    <p></p>
+
+
+
+  </section>
+
+<div style="text-align:center; margin:60px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=5511979701003&text&type=phone_number&app_absent=0" class="botao-produto-grande">🛒 VER MAIS MODELOS</a>
+</div>
+
+<footer>
+    <div class="footer-container">
+        
+        <div class="footer-section">
+            <img src="https://bangalter2k.github.io/FIXO/logo.png" alt="Logo da loja" style="width:150px;">
+            <p style="margin-top:10px;">Parcelamos seu iPhone em até 24x no boleto. Segurança, agilidade e confiança para realizar seu sonho!</p>
+        </div>
+
+        <div class="footer-section">
+             <h4>Links Úteis</h4>
+             <a style="text-decoration: none; color: white;" href="#">Política de Privacidade</a> <br>
+             <a style="text-decoration: none; color: white;" href="#">Termos de Uso</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Atendimento</h4>
+            <p>WhatsApp: (11) 97970-1003</p>
+            <p>Horário: Seg a Sex, das 9h às 18h</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 iPhone Parcelado.
+        <br> Todos os direitos reservados - 58.077.947/0001-80
+    </div>
+</footer>
+
+<script>
+    let currentIndex = 0;
+    // Removido a dependência de elementos do carrossel que não existem no HTML para evitar erros no console
+    // const images = document.querySelector('.carousel-images');
+    // const totalImages = images.children.length;
+
+    // Função showNextSlide e os intervalos foram removidos pois dependem da estrutura do carrossel.
+    // Os botões de navegação e funções relacionados ao carrossel também foram removidos do código (o HTML não os possuía).
+
+    function toggleMenu() {
+        const menu = document.getElementById("menuList");
+        menu.classList.toggle("show");
+    }
+</script>
+
+<a href="https://wa.me/5511979701003" target="_blank" class="whatsapp-button">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" />
+</a>
+
+</body>
+</html>
